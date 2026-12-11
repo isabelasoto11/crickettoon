@@ -1,0 +1,15 @@
+{
+  "name": "crickettoon-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jogo de críquete 3D cartoon com Three.js e multiplayer Socket.IO",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "three": "^0.170.0"
+  }
+}

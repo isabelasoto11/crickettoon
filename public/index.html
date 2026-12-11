@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#28a9ce">
+  <title>CricketToon 3D</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-ball">●</span><div><b>CRICKETTOON</b><small>3D • PLAY WITH FRIENDS</small></div></div>
+      <div class="scoreboard">
+        <div><small>PLACAR</small><strong id="score">000</strong></div>
+        <i></i>
+        <div><small>WICKETS</small><strong id="wickets">0</strong></div>
+        <i></i>
+        <div><small>OVERS</small><strong id="overs">0.0</strong></div>
+      </div>
+      <button id="cameraBtn" class="icon-btn" title="Alternar câmera">◉ <span>Câmera</span></button>
+    </header>
+
+    <section id="menu" class="overlay">
+      <div class="menu-card">
+        <div class="eyebrow">UM CAMPO, MUITA DIVERSÃO!</div>
+        <h1>Cricket<span>Toon</span></h1>
+        <p>Entre em campo com sua turma e tente marcar o maior número de corridas!</p>
+        <label>Seu apelido</label>
+        <input id="nickname" maxlength="14" value="DuckPlayer" placeholder="Digite seu apelido">
+        <div class="menu-actions">
+          <button id="playBtn" class="primary">Jogar sozinho</button>
+          <button id="createBtn" class="secondary">Criar sala</button>
+        </div>
+        <div class="join-row">
+          <input id="roomCode" maxlength="4" placeholder="CÓDIGO">
+          <button id="joinBtn" class="secondary">Entrar na sala</button>
+        </div>
+        <div id="menuMessage" class="message">Use WASD ou as setas para se mover. Espaço para rebater!</div>
+        <div class="tiny-note">Protótipo jogável • até 4 jogadores por sala</div>
+      </div>
+    </section>
+
+    <aside id="roomPanel" class="room-panel hidden">
+      <div><small>SALA</small><b id="roomCodeLabel">----</b></div>
+      <div id="playersList">Aguardando jogadores...</div>
+      <button id="copyCodeBtn">Copiar código</button>
+      <button id="leaveBtn" class="leave">Sair</button>
+    </aside>
+
+    <div class="hud-bottom">
+      <div class="hint"><b>CONTROLES</b><span>WASD / setas: mover</span><span>ESPAÇO: rebater</span><span>C: trocar câmera</span></div>
+      <div class="hit-area">
+        <div id="toast">Prepare-se para rebater!</div>
+        <button id="hitBtn" class="hit-button">REBATER <small>ESPAÇO</small></button>
+      </div>
+    </div>
+    <div id="mobilePad" class="mobile-pad">
+      <button data-key="ArrowUp">▲</button>
+      <div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div>
+    </div>
+    <div id="loading">Preparando o campo...</div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
